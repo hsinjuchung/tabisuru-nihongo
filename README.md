@@ -2,6 +2,10 @@
 
 以繁體中文介面，透過聽力、口說、情境對話與個人復習，找回日本旅行時用得到的日文。純靜態網站，無帳號、無後端、無付費 API。
 
+**正式網站：[開啟旅行日語練習室](https://hsinjuchung.github.io/tabisuru-nihongo/)**
+
+原始碼：[hsinjuchung/tabisuru-nihongo](https://github.com/hsinjuchung/tabisuru-nihongo)。網站已啟用 GitHub Pages 與 HTTPS，可直接在手機或電腦瀏覽器開啟。
+
 ## 開啟網站
 
 使用 Node.js 22 以上，在專案資料夾執行：
@@ -58,7 +62,7 @@ node server.mjs
 4. 工作流程執行內容／模組測試，透過 `node scripts/build.mjs` 建立 `site/`，再部署。
 5. 網址一般為 `https://你的帳號.github.io/儲存庫名稱/`；專案不需要設定固定 base URL。
 
-本次提供部署設定，尚未連結或發佈到你的 GitHub 儲存庫。手動部署亦可將 `site/` 的內容放到既有靜態網站主機。
+此專案已部署至 [GitHub Pages](https://hsinjuchung.github.io/tabisuru-nihongo/)，推送到 `main` 會自動測試、建置及重新發佈。手動部署亦可將 `site/` 的內容放到既有靜態網站主機。
 
 ## 原始碼結構
 

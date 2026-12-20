@@ -40,7 +40,21 @@
 | 375／390／768／1024／1440 px 的七個主要頁面無水平溢出 | 通過 |
 | `/travel-japanese/` 子路徑及離線載入／翻卡 | 通過 |
 
-離線測試使用 Playwright `context.setOffline(true)`；在 Service Worker 啟用後重新載入，確認主頁、題庫與翻卡可用。這是本機子路徑的實際瀏覽器測試，尚不是公開 GitHub Pages 網址的部署驗收。
+離線測試使用 Playwright `context.setOffline(true)`；在 Service Worker 啟用後重新載入，確認主頁、題庫與翻卡可用。這組自動化離線測試在本機子路徑執行；公開 GitHub Pages 網站另外完成以下部署驗證。
+
+## 正式 GitHub Pages 部署驗證
+
+2026-12-21（臺灣時間）已完成：
+
+- 原始碼推送至 `hsinjuchung/tabisuru-nihongo` 的 `main` 分支，本機與遠端提交一致。
+- GitHub Pages 發佈來源設定為 GitHub Actions。
+- [部署工作流程](https://github.com/hsinjuchung/tabisuru-nihongo/actions/runs/50650306846)第二次執行成功，包含 Node 模組測試、靜態建置與 Pages 發佈。首次執行時 Pages 尚未啟用，啟用後重跑即成功。
+- 桌面 Chrome 實際開啟 [HTTPS 正式網站](https://hsinjuchung.github.io/tabisuru-nihongo/)，首頁、樣式與題庫正常載入。
+- 正式網址的餐廳情境可開始練習，選擇「二人です。」後正確顯示回饋。
+- 正式網址設定頁列出「Google 日本語」，並顯示離線文字資源已快取。
+- GitHub 專案 About 欄位已加入正式網站入口。
+
+本次沒有將本機的測試紀錄、預覽 log 或 ZIP 備份上傳至儲存庫。
 
 ## 人工桌面觀察
 
@@ -54,7 +68,7 @@
 - iPhone Safari、iPad Safari、Android 的真實語音清單、第一次手勢解鎖、音訊中斷及背景切換。
 - 真實麥克風錄音品質、權限允許／拒絕提示、語音辨識網路服務及辨識準確性。已驗證程式回呼及替代流程，未錄製使用者的聲音。
 - iOS／Android／桌面的主畫面安裝實際操作。Manifest、圖示及 Service Worker 已提供。
-- 實際 GitHub Pages 發佈後的網址、HTTPS、瀏覽器快取更新與部署權限。
+- 發佈後的新版本快取更新與跨裝置離線使用；正式網址、HTTPS、部署權限與首次文字快取已於上述部署驗證中確認。
 - 日語母語者逐句語感審閱。題庫目前是人工整理與結構檢查，未宣稱通過母語者審校。
 
 響應式測試是桌面 Chrome 變更 viewport，不能替代 iPhone／iPad Safari 實機測試。
